@@ -1,0 +1,382 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #ffffff;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+    max-width: 900px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.clock-section,
+.stopwatch-section {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.clock-section:hover,
+.stopwatch-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.title {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #00d4ff, #7b2cbf);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.clock-display,
+.stopwatch-display {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.time-container,
+.stopwatch-time {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 3rem;
+    font-weight: 200;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+    .time-container,
+    .stopwatch-time {
+        font-size: 2rem;
+        letter-spacing: 1px;
+    }
+
+    .stopwatch-controls {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        flex: 1;
+        min-width: 80px;
+    }
+
+    .lap-times-container {
+        max-height: 120px;
+    }
+}
+
+.time {
+    display: inline-block;
+    min-width: 60px;
+    padding: 10px 15px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.milliseconds {
+    font-size: 1.5rem;
+    min-width: 80px;
+    color: #00d4ff;
+}
+
+@media (max-width: 480px) {
+    .milliseconds {
+        font-size: 1rem;
+        min-width: 60px;
+    }
+}
+
+.colon {
+    margin: 0 5px;
+    animation: blink 1s infinite;
+    color: #00d4ff;
+}
+
+.ampm {
+    font-size: 1.5rem;
+    margin-left: 15px;
+    color: #7b2cbf;
+    font-weight: 500;
+}
+
+@media (max-width: 480px) {
+    .ampm {
+        font-size: 1rem;
+        margin-left: 5px;
+    }
+}
+
+.date-container {
+    margin-top: 20px;
+}
+
+.date,
+.day {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin: 5px 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.day {
+    color: #00d4ff;
+    font-weight: 500;
+}
+
+.stopwatch-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #00d4ff, #0099cc);
+    color: #ffffff;
+}
+
+.btn-start:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+}
+
+.btn-reset {
+    background: linear-gradient(135deg, #7b2cbf, #5a189a);
+    color: #ffffff;
+}
+
+.btn-reset:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(123, 44, 191, 0.4);
+}
+
+.btn-lap {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: #ffffff;
+}
+
+.btn-lap:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(78, 205, 196, 0.4);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.lap-times-container {
+    margin-top: 25px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.lap-title {
+    font-size: 1rem;
+    text-align: center;
+    margin-bottom: 15px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.lap-times {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 50px;
+}
+
+.no-laps {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-style: italic;
+    margin: 0;
+}
+
+.lap-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 5px;
+    border-left: 3px solid #4ecdc4;
+    animation: slideIn 0.3s ease;
+}
+
+.lap-item:last-child {
+    margin-bottom: 0;
+}
+
+.lap-number {
+    font-weight: 600;
+    color: #4ecdc4;
+    min-width: 50px;
+}
+
+.lap-time {
+    font-family: 'Courier New', monospace;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.95rem;
+}
+
+.lap-diff {
+    font-family: 'Courier New', monospace;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+}
+
+/* Custom scrollbar for lap times */
+.lap-times-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lap-times-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+}
+
+.lap-times-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 3px;
+}
+
+.lap-times-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.5);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0.3;
+    }
+}
+
+@media (max-width: 768px) {
+    .clock-section,
+    .stopwatch-section {
+        padding: 30px 20px;
+    }
+
+    .title {
+        font-size: 1.5rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .lap-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .lap-number {
+        min-width: auto;
+    }
+
+    .lap-time {
+        font-size: 0.85rem;
+    }
+
+    .lap-diff {
+        font-size: 0.75rem;
+    }
+
+    .lap-times-container {
+        max-height: 150px;
+    }
+}

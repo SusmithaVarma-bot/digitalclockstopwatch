@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Clock & Stopwatch</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="clock-section">
+            <h1 class="title">Digital Clock</h1>
+            <div class="clock-display">
+                <div class="time-container">
+                    <span class="time" id="hours">00</span>
+                    <span class="colon">:</span>
+                    <span class="time" id="minutes">00</span>
+                    <span class="colon">:</span>
+                    <span class="time" id="seconds">00</span>
+                    <span class="ampm" id="ampm">AM</span>
+                </div>
+                <div class="date-container">
+                    <div class="date" id="date">Loading...</div>
+                    <div class="day" id="day">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stopwatch-section">
+            <h1 class="title">Stopwatch</h1>
+            <div class="stopwatch-display">
+                <div class="stopwatch-time">
+                    <span class="time" id="sw-hours">00</span>
+                    <span class="colon">:</span>
+                    <span class="time" id="sw-minutes">00</span>
+                    <span class="colon">:</span>
+                    <span class="time" id="sw-seconds">00</span>
+                    <span class="colon">:</span>
+                    <span class="milliseconds" id="sw-milliseconds">000</span>
+                </div>
+            </div>
+            <div class="stopwatch-controls">
+                <button class="btn btn-start" id="startBtn">Start</button>
+                <button class="btn btn-lap" id="lapBtn">Lap</button>
+                <button class="btn btn-reset" id="resetBtn">Reset</button>
+            </div>
+            <div class="lap-times-container">
+                <h3 class="lap-title">Lap Times</h3>
+                <div class="lap-times" id="lapTimes">
+                    <p class="no-laps">No laps recorded yet</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
